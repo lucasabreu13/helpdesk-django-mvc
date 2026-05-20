@@ -1,0 +1,33 @@
+{% extends "service_desk/base.html" %}
+
+{% block content %}
+<h1 class="h3 mb-4">Ativos</h1>
+<div class="panel">
+  <div class="table-responsive">
+    <table class="table align-middle mb-0">
+      <thead>
+        <tr>
+          <th>Patrimonio</th>
+          <th>Nome</th>
+          <th>Area</th>
+          <th>Status</th>
+          <th>Ultima comunicacao</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for asset in assets %}
+        <tr>
+          <td class="fw-semibold">{{ asset.tag }}</td>
+          <td>{{ asset.name }}</td>
+          <td>{{ asset.department.name }}</td>
+          <td>{{ asset.get_status_display }}</td>
+          <td>{{ asset.last_seen_at|default:"-" }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5">Sem ativos cadastrados.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

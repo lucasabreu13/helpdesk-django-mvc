@@ -1,0 +1,44 @@
+{% extends "service_desk/base.html" %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h1 class="h3 mb-0">Chamados</h1>
+  <div class="d-flex gap-2">
+    <a class="btn btn-outline-secondary btn-sm" href="{% url 'ticket-list' %}">Todos</a>
+    <a class="btn btn-outline-secondary btn-sm" href="?status=open">Abertos</a>
+    <a class="btn btn-outline-secondary btn-sm" href="?status=in_progress">Em andamento</a>
+    <a class="btn btn-outline-secondary btn-sm" href="?status=resolved">Resolvidos</a>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="table-responsive">
+    <table class="table align-middle mb-0">
+      <thead>
+        <tr>
+          <th>Titulo</th>
+          <th>Solicitante</th>
+          <th>Area</th>
+          <th>Ativo</th>
+          <th>Prioridade</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for ticket in tickets %}
+        <tr>
+          <td><a href="{% url 'ticket-update' ticket.pk %}">{{ ticket.title }}</a></td>
+          <td>{{ ticket.requester }}</td>
+          <td>{{ ticket.department.name }}</td>
+          <td>{{ ticket.asset|default:"-" }}</td>
+          <td>{{ ticket.get_priority_display }}</td>
+          <td>{{ ticket.get_status_display }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="6">Sem chamados.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

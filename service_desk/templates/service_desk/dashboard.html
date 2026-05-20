@@ -1,0 +1,85 @@
+{% extends "service_desk/base.html" %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h1 class="h3 mb-1">Painel operacional</h1>
+    <p class="muted mb-0">Chamados, ativos e prioridades do suporte.</p>
+  </div>
+</div>
+
+<section class="row g-3 mb-4">
+  <div class="col-6 col-lg-3">
+    <div class="panel metric">
+      <span class="muted">Abertos</span>
+      <strong class="fs-2 d-block">{{ open_count }}</strong>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="panel metric">
+      <span class="muted">Alta prioridade</span>
+      <strong class="fs-2 d-block">{{ high_priority_count }}</strong>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="panel metric">
+      <span class="muted">Resolvidos</span>
+      <strong class="fs-2 d-block">{{ resolved_count }}</strong>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="panel metric">
+      <span class="muted">Ativos offline</span>
+      <strong class="fs-2 d-block">{{ offline_assets }}</strong>
+    </div>
+  </div>
+</section>
+
+<section class="row g-4">
+  <div class="col-12 col-lg-8">
+    <div class="panel">
+      <h2 class="h5 mb-3">Chamados recentes</h2>
+      <div class="table-responsive">
+        <table class="table align-middle mb-0">
+          <thead>
+            <tr>
+              <th>Titulo</th>
+              <th>Area</th>
+              <th>Prioridade</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for ticket in recent_tickets %}
+            <tr>
+              <td><a href="{% url 'ticket-update' ticket.pk %}">{{ ticket.title }}</a></td>
+              <td>{{ ticket.department.name }}</td>
+              <td>{{ ticket.get_priority_display }}</td>
+              <td>{{ ticket.get_status_display }}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="4">Sem chamados cadastrados.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12 col-lg-4">
+    <div class="panel">
+      <h2 class="h5 mb-3">Chamados por area</h2>
+      <div class="list-group list-group-flush">
+        {% for item in by_department %}
+        <div class="list-group-item px-0 d-flex justify-content-between">
+          <span>{{ item.department__name }}</span>
+          <strong>{{ item.open_total }}/{{ item.total }}</strong>
+        </div>
+        {% empty %}
+        <div class="list-group-item px-0">Sem dados.</div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
